@@ -17,7 +17,7 @@ FEATURES = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
 
 path = sys.argv[1] if len(sys.argv) > 1 else "data/heart.csv"
 df = pd.read_csv(path).drop_duplicates()
-X, y = df[FEATURES], df["target"]
+X, y = df[FEATURES], 1 - df["target"]  # in this file target=0 means disease
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y)
